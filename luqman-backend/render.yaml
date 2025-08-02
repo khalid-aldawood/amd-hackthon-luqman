@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: luqman-backend
+    env: python
+    buildCommand: ""
+    startCommand: ./start.sh
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: luqman_postgres      
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true    # ✅ Best practice: auto-generate secret at deploy time
